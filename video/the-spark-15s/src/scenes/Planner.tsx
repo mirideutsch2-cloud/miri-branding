@@ -228,6 +228,16 @@ export const Planner: React.FC = () => {
           </div>
         </div>
       </div>
+      {/* party tab: every step belongs to one party — site placeholder name */}
+      <div style={{...abs, top: CARD.y - 44, width: 1080, display: 'flex', justifyContent: 'center', opacity: (1 - m) * ip(h, 16, 24),
+        transform: `translateY(${(1 - enter) * 1300 + (1 - snap(h, 16)) * 30}px)`}}>
+        <div style={{display: 'flex', alignItems: 'center', gap: 14, padding: '12px 30px', borderRadius: 40, background: C.deep,
+          boxShadow: '0 12px 26px rgba(16,61,102,.3)', direction: 'rtl'}}>
+          <T s={26} w={600} c={C.gold}>מסיבת חנוכה משפחתית</T>
+          <div style={{width: 8, height: 8, borderRadius: 4, background: 'rgba(249,230,187,.6)'}} />
+          <T s={26} c="#fff">חנוכה אצל משפחת כהן</T>
+        </div>
+      </div>
       {fo > 0 && <Finger x={fx} y={fy} press={press} o={fo} />}
       {m > 0.85 && <div style={{...abs, left: cx - 60, top: cy - 60, width: 120, height: 120, borderRadius: 60, transform: `scale(${pop(h, 318)})`,
         background: 'radial-gradient(circle, rgba(255,186,72,.65), rgba(234,128,35,0) 70%)'}} />}

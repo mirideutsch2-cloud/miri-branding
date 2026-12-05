@@ -14,9 +14,9 @@ export const Promo: React.FC = () => (
     <Sequence from={0} durationInFrames={140 * S}><Hook /></Sequence>
     <Sequence from={108 * S} durationInFrames={120 * S}><Answer /></Sequence>
     <Sequence from={200 * S} durationInFrames={340 * S}><Planner /></Sequence>
-    <Sequence from={515 * S} durationInFrames={215 * S}><Game /></Sequence>
-    <Sequence from={710 * S} durationInFrames={110 * S}><Logo /></Sequence>
-    <Sequence from={800 * S} durationInFrames={100 * S}><Credit /></Sequence>
+    <Sequence from={515 * S} durationInFrames={230 * S}><Game /></Sequence>
+    <Sequence from={735 * S} durationInFrames={90 * S}><Logo /></Sequence>
+    <Sequence from={810 * S} durationInFrames={90 * S}><Credit /></Sequence>
     <Audio src={staticFile('audio/soundtrack.wav')} />
   </AbsoluteFill>
 );

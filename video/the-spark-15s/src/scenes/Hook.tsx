@@ -4,48 +4,56 @@ import {C} from '../theme';
 import {EASE, Flame, Rise, T, abs, fill, fit, ip, snap} from '../kit';
 import {useT} from '../kit';
 
-// 0.0–2.0s — three real planner questions slam in on the beat over the site's family-window loop.
-const Q: {a: string; b: string; d: number; y: number}[] = [
-  {a: 'באיזה', b: 'ערב?', d: -8, y: 520},
-  {a: 'מה', b: 'מביאים?', d: 22, y: 735},
-  {a: 'מי', b: 'מגיע?', d: 52, y: 950},
+// Hook (units 0–108): states the subject first — planning a family Hanukkah party —
+// then the planner's three real questions pop in as UI chips, over the site's family-window loop.
+const Q = [
+  {t: 'באיזה ערב?', d: 30},
+  {t: 'מה מביאים?', d: 46},
+  {t: 'מי מגיע?', d: 62},
 ];
 
 export const Hook: React.FC = () => {
   const f = useT();
   const push = ip(f, 0, 130, 1.2, 1.04, EASE.out);
-  const sparkIn = snap(f, 78);
-  const HS = Math.min(...Q.map((q) => fit(q.a + '  ' + q.b, 170, 900)));
+  const sparkIn = snap(f, 80);
+  const T1 = fit('מסיבת חנוכה', 150, 900);
+  const T2 = fit('משפחתית?', 150, 900);
+  const TS = Math.min(T1, T2);
+  const QS = fit('מה מביאים?', 64, 620);
   return (
     <AbsoluteFill style={{background: C.night}}>
       <div style={{...fill, transform: `scale(${push})`}}>
         <OffthreadVideo src={staticFile('video/family-loop.mp4')} muted
           style={{width: 1080, height: 1920, objectFit: 'cover', filter: 'brightness(.68) saturate(1.2) blur(1.5px)'}} />
       </div>
-      <div style={{...fill, background: 'linear-gradient(180deg, rgba(7,22,34,.85) 0%, rgba(7,22,34,.35) 45%, rgba(7,22,34,.9) 100%)'}} />
-      <div style={{...abs, top: 360, width: 1080, display: 'flex', justifyContent: 'center', opacity: ip(f, 4, 16)}}>
-        <T s={38} w={600} c={C.cream} ls={10} style={{opacity: 0.85}}>תכנון מסיבת החנוכה</T>
+      <div style={{...fill, background: 'linear-gradient(180deg, rgba(7,22,34,.85) 0%, rgba(7,22,34,.45) 40%, rgba(7,22,34,.92) 100%)'}} />
+      <div style={{...abs, top: 330, width: 1080}}>
+        <div style={{display: 'flex', justifyContent: 'center'}}>
+          <Rise f={f} d={-8} h={TS * 1.25} out={98}><T s={TS} c={C.cream}>מתכננים</T></Rise>
+        </div>
+        <div style={{display: 'flex', justifyContent: 'center'}}>
+          <Rise f={f} d={2} h={TS * 1.25} out={100}><T s={TS} c={C.gold}>מסיבת חנוכה</T></Rise>
+        </div>
+        <div style={{display: 'flex', justifyContent: 'center'}}>
+          <Rise f={f} d={12} h={TS * 1.25} out={102}><T s={TS} c={C.cream}>משפחתית?</T></Rise>
+        </div>
       </div>
-      {Q.map((q, i) => {
-        const out = 98 + i * 3;
-        const tilt = (1 - snap(f, q.d)) * (i % 2 ? -4 : 4);
-        return (
-          <div key={i} style={{...abs, top: 560 + i * HS * 1.75, width: 1080, display: 'flex', justifyContent: 'center', transform: `rotate(${tilt}deg)`}}>
-            <Rise f={f} d={q.d} h={HS * 1.25} out={out}>
-              <div style={{display: 'flex', gap: 34, direction: 'rtl', alignItems: 'baseline'}}>
-                <T s={HS} c={C.cream}>{q.a}</T>
-                <T s={HS} c={C.gold}>{q.b}</T>
+      <div style={{...abs, top: 330 + TS * 3.75 + 70, width: 1080, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 26}}>
+        {Q.map((q, i) => {
+          const p = snap(f, q.d);
+          const out = ip(f, 96 + i * 2, 108 + i * 2, 0, 1, EASE.in);
+          return (
+            <div key={q.t} style={{opacity: Math.min(1, p * 2) * (1 - out), transform: `translateX(${(1 - p) * (i % 2 ? -160 : 160)}px) scale(${0.85 + 0.15 * p})`}}>
+              <div style={{padding: '16px 50px', borderRadius: 60, border: `3px solid rgba(249,230,187,.7)`, background: 'rgba(7,22,34,.55)',
+                display: 'flex', alignItems: 'center', gap: 22, direction: 'rtl'}}>
+                <div style={{width: 18, height: 18, borderRadius: 9, background: C.flame}} />
+                <T s={QS} c={C.cream}>{q.t}</T>
               </div>
-            </Rise>
-          </div>
-        );
-      })}
-      {/* underline swipes, one per beat */}
-      {Q.map((q, i) => {
-        const w = ip(f, q.d + 6, q.d + 20, 0, 1, EASE.out) * (1 - ip(f, 98 + i * 3, 110 + i * 3, 0, 1, EASE.in));
-        return <div key={'u' + i} style={{...abs, top: 560 + i * HS * 1.75 + HS * 1.22, right: 540 - 220, width: 440 * w, height: 8, borderRadius: 4, background: C.flame, opacity: 0.9}} />;
-      })}
-      <Flame x={540} y={1330 - 30 * sparkIn} s={sparkIn * (1 + ip(f, 100, 118, 0, 0.6))} f={f} />
+            </div>
+          );
+        })}
+      </div>
+      <Flame x={540} y={1560 - 30 * sparkIn} s={sparkIn * (1 + ip(f, 100, 118, 0, 0.6))} f={f} />
     </AbsoluteFill>
   );
 };

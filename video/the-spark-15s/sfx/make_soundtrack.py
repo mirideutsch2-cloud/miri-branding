@@ -51,19 +51,21 @@ def thump():
 
 fr = lambda f: f * S / 60.0
 # hook: a short swish on each question
-for at in (0.0, fr(22), fr(52)): add(whoosh(0.22), at, 0.25)
+for at in (0.0, fr(2), fr(12)): add(whoosh(0.22), at, 0.22)
+for at in (fr(30), fr(46), fr(62)): add(click(), at, 0.2)
 add(whoosh(0.55), fr(100), 0.4)            # iris into the planner
 add(whoosh(0.5), fr(196), 0.3, -0.2)        # card rises
 for h in (42, 58, 76, 146, 162, 178, 238, 254): add(click(), fr(200 + h), 0.32, 0.15)
 for h in (112, 218): add(whoosh(0.3, False), fr(200 + h - 4), 0.28, 0.3)
 add(whoosh(0.6), fr(488), 0.42)              # card collapses into the spark
 penta = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.5]
-for i, f in enumerate(penta): add(pluck(f), fr(515 + 34 + i * 15), 0.2, -0.5 + i / 7)
-add(bell([523.25, 659.25, 783.99, 1046.5]), fr(665), 0.18)
-add(whoosh(0.5), fr(712), 0.35); add(thump(), fr(726), 0.5)
-add(whoosh(0.45), fr(796), 0.35, 0.2)
-add(thump(), fr(862), 0.45); add(click(), fr(862), 0.25)
-add(bell([392.0, 523.25, 659.25, 783.99], 3.2), fr(862), 0.16)  # final ring-out under the credit
+add(whoosh(0.5), fr(515 + 12), 0.3)
+for i, (f, at) in enumerate(zip(penta, [74, 100, 126, 146, 151, 156, 161, 166])): add(pluck(f), fr(515 + at), 0.22, -0.5 + i / 7)
+add(bell([523.25, 659.25, 783.99, 1046.5]), fr(515 + 176), 0.18)
+add(whoosh(0.5), fr(737), 0.35); add(thump(), fr(751), 0.5)
+add(whoosh(0.45), fr(806), 0.35, 0.2)
+add(thump(), fr(872), 0.45); add(click(), fr(872), 0.25)
+add(bell([392.0, 523.25, 659.25, 783.99], 2.6), fr(872), 0.16)  # final ring-out under the credit
 mix = mus * 0.9 + sfx
 pk = np.abs(mix).max(); mix = mix / max(pk, 1.0) * 0.98
 pcm = (np.clip(mix, -1, 1) * 32767).astype('<i2')

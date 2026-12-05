@@ -6,14 +6,14 @@ The timeline is written in design units; `S` in `src/theme.ts` stretches all hol
 
 ## Concept — "ניצוץ אחד מארגן את כל המשפחה"
 One flame (THE SPARK) is the thread through the whole film:
-| time | scene | what happens |
+| time (30s cut) | scene | what happens |
 |---|---|---|
-| 0–1.8s | Hook | The planner's three real questions slam in on the beat over the site's family-window loop: באיזה ערב? / מה מביאים? / מי מגיע? A spark lights up beneath them. |
-| 1.8–3.4s | Answer | The spark opens (iris) into the planner's paper world: "מתכננים את מסיבת החנוכה במקום אחד." |
-| 3.4–8.5s | Planner | One card, rebuilt from the live site UI, pushes RTL through 3 features: choosing nights (families vote), food list (families choose what to bring), WhatsApp invite + organizer board. |
-| 8.5–11.8s | Game | The card collapses into the spark, which drops into the dark city: the site's flashlight game, 8 hidden candles, 8/8, the city lights up. |
-| 11.8–13.4s | Logo | THE SPARK reveal, "בואו נדליק ביחד", domain. |
-| 13.4–15s | Credit | The only part in MIRI's own brand (ink / ivory / fuchsia): WEBSITE BY MIRI, services, mirideutsch.com, It's a Wrap sticker. |
+| 0–3.6s | Hook | States the subject first: "מתכננים מסיבת חנוכה משפחתית?", then the planner's three questions pop in as chips (באיזה ערב? / מה מביאים? / מי מגיע?) over the site's family-window loop. A spark lights below. |
+| 3.6–6.7s | Answer | The spark opens into the planner's paper world: "תאריך. אוכל. אורחים. הכול במקום אחד." |
+| 6.7–17.3s | Planner | One card (tab: מסיבת חנוכה משפחתית · חנוכה אצל משפחת כהן), rebuilt from the live UI, pushes RTL through choosing nights, the food list, WhatsApp invite + organizer board. |
+| 17.2–24.8s | Game | The card collapses into the spark. Bridge title gives the context: "וגם משחק חנוכה — מצאו את הנרות והדליקו את העיר". Three finds in a magnifier ("נמצא נר N מתוך 8"), five quick ones, then the lit city spreads out from the last candle. |
+| 24.5–27.3s | Logo | THE SPARK reveal, "בואו נדליק ביחד", domain. |
+| 27–30s | Credit | The only part in MIRI's own brand: WEBSITE BY MIRI, services, mirideutsch.com, It's a Wrap sticker. |
 
 All copy is taken from the site (app.js / live UI). Numbers on the organizer board are demo UI values.
 
