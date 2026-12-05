@@ -1,7 +1,8 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill} from 'remotion';
 import {C} from '../theme';
 import {EASE, Finger, Rise, T, abs, fit, ip, pop, snap, soft} from '../kit';
+import {useT} from '../kit';
 
 // 3.33–9.0s — the planner itself, rebuilt from the live site's UI (paper, deep navy, flame CTA).
 // Three features, one persistent card whose content is pushed RTL between steps.
@@ -180,7 +181,7 @@ const Caption: React.FC<{h: number; d: number; out: number; title: string; sub: 
 };
 
 export const Planner: React.FC = () => {
-  const h = useCurrentFrame();
+  const h = useT();
   const enter = soft(h, 0);
   // camera: each step switch swings the card in 3D
   const swing = SW.reduce((a, t) => a + (h >= t ? 9 * (1 - soft(h, t)) * Math.cos((h - t) * 0.18) : 0), 0);

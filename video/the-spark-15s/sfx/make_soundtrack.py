@@ -1,13 +1,13 @@
 """Builds public/audio/soundtrack.wav: the 120 BPM music bed + synthesized SFX (all generated here, no third-party samples).
 usage: python3 sfx/make_soundtrack.py <music.mp3> <out.wav>"""
 import sys, subprocess, numpy as np, wave
-SR = 48000; DUR = 15.0; N = int(SR * DUR)
+SR = 48000; DUR = 30.0; N = int(SR * DUR); S = 2  # timeline stretch (matches src/theme.ts)
 music_src, out = sys.argv[1], sys.argv[2]
-raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', '0.04', '-t', str(DUR), '-i', music_src, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True).stdout
+raw = subprocess.run(['ffmpeg', '-v', 'error', '-ss', '0.04', '-t', '29.0', '-i', music_src, '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True).stdout
 mus = np.frombuffer(raw, dtype=np.float32).reshape(-1, 2)[:N].copy()
 mus = np.pad(mus, ((0, N - len(mus)), (0, 0)))
 t = np.arange(N) / SR
-fade = np.clip((DUR - t) / 0.7, 0, 1)[:, None]; mus *= fade
+fade = np.clip((29.0 - t) / 1.2, 0, 1)[:, None]; mus *= fade
 sfx = np.zeros((N, 2), dtype=np.float64)
 rng = np.random.default_rng(7)
 
@@ -49,7 +49,7 @@ def thump():
     f = 120 * np.exp(-tt * 18) + 45
     return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 9)
 
-fr = lambda f: f / 60.0
+fr = lambda f: f * S / 60.0
 # hook: a short swish on each question
 for at in (0.0, fr(22), fr(52)): add(whoosh(0.22), at, 0.25)
 add(whoosh(0.55), fr(100), 0.4)            # iris into the planner
@@ -63,6 +63,7 @@ add(bell([523.25, 659.25, 783.99, 1046.5]), fr(665), 0.18)
 add(whoosh(0.5), fr(712), 0.35); add(thump(), fr(726), 0.5)
 add(whoosh(0.45), fr(796), 0.35, 0.2)
 add(thump(), fr(862), 0.45); add(click(), fr(862), 0.25)
+add(bell([392.0, 523.25, 659.25, 783.99], 3.2), fr(862), 0.16)  # final ring-out under the credit
 mix = mus * 0.9 + sfx
 pk = np.abs(mix).max(); mix = mix / max(pk, 1.0) * 0.98
 pcm = (np.clip(mix, -1, 1) * 32767).astype('<i2')

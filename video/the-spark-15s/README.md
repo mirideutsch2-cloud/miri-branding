@@ -1,6 +1,8 @@
-# THE SPARK — 15s promo (Remotion)
+# THE SPARK — promo (Remotion), 30s cut (15s cut = set S=1 in src/theme.ts)
 
-Vertical 1080×1920, 60 fps, 15 s, H.264 + AAC. Final render: `../the-spark-promo-15s.mp4`.
+Vertical 1080×1920, 60 fps, 30 s, H.264 + AAC. Final render: `../the-spark-promo-30s.mp4` (earlier 15 s cut: `../the-spark-promo-15s.mp4`).
+
+The timeline is written in design units; `S` in `src/theme.ts` stretches all holds and pacing (S=2 → 30 s) while every spring keeps its real-time snap. The time column below is for the 15 s cut — double it for 30 s.
 
 ## Concept — "ניצוץ אחד מארגן את כל המשפחה"
 One flame (THE SPARK) is the thread through the whole film:
@@ -20,7 +22,7 @@ All copy is taken from the site (app.js / live UI). Numbers on the organizer boa
 npm i
 # put Nostela-VF.woff2, Sprinter-VF.woff2, PompeiNarrow-VF.woff2 in public/fonts/ (not in git — licensed)
 npm run studio      # edit / preview
-npm run render      # → out/the-spark-15s.mp4
+npm run render      # → out/the-spark-30s.mp4
 node scripts/stills.mjs /tmp/stills 0,120,300   # review stills
 python3 sfx/make_soundtrack.py music.mp3 out.wav  # rebuild music bed + SFX
 ```

@@ -1,11 +1,12 @@
 import React from 'react';
-import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {M} from '../theme';
 import {EASE, T, abs, fit, ip, pop, snap} from '../kit';
+import {useT} from '../kit';
 
 // 13.33–15.0s — the only part in MIRI's own brand (Brand Book: ink, ivory, fuchsia, Nostela/Sprinter/Pompei).
 export const Credit: React.FC = () => {
-  const c = useCurrentFrame();
+  const c = useT();
   const up = ip(c, 0, 18, 1, 0, EASE.inOut);
   const lw = 600, lh = (lw * 92) / 377;
   const reveal = ip(c, 12, 32, 0, 1, EASE.inOut);

@@ -1,7 +1,8 @@
 import React from 'react';
-import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {C} from '../theme';
 import {EASE, Flame, T, abs, fill, fit, ip, pop, snap} from '../kit';
+import {useT} from '../kit';
 
 // 8.58–12.0s — the spark drops into the dark city: the site's flashlight game, 8 hidden candles, the city lights up.
 // Candle sprite boxes on the mobile artwork (941×1672), decoded from the site's app.js.
@@ -14,7 +15,7 @@ const FOUND = CAND.map((_, i) => 34 + i * 15);
 const START = {x: 540, y: 1040};
 
 export const Game: React.FC = () => {
-  const g = useCurrentFrame();
+  const g = useT();
   const R = ip(g, 0, 26, 0, 2300, EASE.inOut);
   const zoom = ip(g, 0, 175, 1.32, 1.0, EASE.inOut);
   const toScreen = (px: number, py: number) => ({x: 540 + (px * S0 - 540) * zoom, y: 960 + (py * S0 - 960) * zoom});

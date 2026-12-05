@@ -1,11 +1,12 @@
 import React from 'react';
-import {AbsoluteFill, Img, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Img, staticFile} from 'remotion';
 import {C} from '../theme';
 import {EASE, Flame, T, abs, fill, fit, ip, snap} from '../kit';
+import {useT} from '../kit';
 
 // 11.83–13.5s — logo reveal over the lit city, site CTA + domain.
 export const Logo: React.FC = () => {
-  const l = useCurrentFrame();
+  const l = useT();
   const z = ip(l, 0, 110, 1.0, 1.1, EASE.out);
   const dim = ip(l, 0, 20, 0, 0.62, EASE.inOut);
   const blur = ip(l, 0, 20, 0, 7);

@@ -1,8 +1,10 @@
 import {continueRender, delayRender, staticFile} from 'remotion';
 
 export const FPS = 60;
-export const DURATION = 15 * FPS;
-export const BEAT = 30; // 120 BPM at 60fps
+// Timeline is designed in 'units'; S stretches holds/pacing while springs keep real-time snap.
+export const S = 2;
+export const DURATION = 900 * S; // 30s
+export const BEAT = 30; // units: one unit-beat = S beats at 120 BPM
 
 // THE SPARK site tokens (app.css)
 export const C = {

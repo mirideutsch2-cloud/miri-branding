@@ -1,11 +1,12 @@
 import React from 'react';
-import {AbsoluteFill, useCurrentFrame} from 'remotion';
+import {AbsoluteFill} from 'remotion';
 import {C} from '../theme';
 import {EASE, Rise, T, abs, fit, ip} from '../kit';
+import {useT} from '../kit';
 
 // 1.8–3.75s — the spark opens into the planner's paper world. Site copy: "מתכננים את מסיבת החנוכה ... במקום אחד."
 export const Answer: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useT();
   const R = ip(f, 0, 34, 0, 2300, EASE.inOut);
   const lines = [
     {t: 'מתכננים את', c: C.deep, d: 14},

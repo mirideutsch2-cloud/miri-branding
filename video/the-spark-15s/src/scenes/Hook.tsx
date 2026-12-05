@@ -1,7 +1,8 @@
 import React from 'react';
-import {AbsoluteFill, OffthreadVideo, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, OffthreadVideo, staticFile} from 'remotion';
 import {C} from '../theme';
 import {EASE, Flame, Rise, T, abs, fill, fit, ip, snap} from '../kit';
+import {useT} from '../kit';
 
 // 0.0–2.0s — three real planner questions slam in on the beat over the site's family-window loop.
 const Q: {a: string; b: string; d: number; y: number}[] = [
@@ -11,7 +12,7 @@ const Q: {a: string; b: string; d: number; y: number}[] = [
 ];
 
 export const Hook: React.FC = () => {
-  const f = useCurrentFrame();
+  const f = useT();
   const push = ip(f, 0, 130, 1.2, 1.04, EASE.out);
   const sparkIn = snap(f, 78);
   const HS = Math.min(...Q.map((q) => fit(q.a + '  ' + q.b, 170, 900)));
