@@ -51,9 +51,9 @@ def thump():
 
 fr = lambda f: f * S / 60.0
 # hook: a short swish on each question
-for at in (0.0, fr(2), fr(12)): add(whoosh(0.22), at, 0.22)
-for at in (fr(30), fr(46), fr(62)): add(click(), at, 0.2)
-add(whoosh(0.55), fr(100), 0.4)            # iris into the planner
+for k in range(8): add(click(), fr(k * 5), 0.22, 0.3 if k % 2 else -0.3)  # chat bubbles
+add(whoosh(0.3), fr(48), 0.25); add(thump(), fr(56), 0.35)
+add(whoosh(0.55), fr(104), 0.4)            # iris into the planner
 add(whoosh(0.5), fr(196), 0.3, -0.2)        # card rises
 for h in (42, 58, 76, 146, 162, 178, 238, 254): add(click(), fr(200 + h), 0.32, 0.15)
 for h in (112, 218): add(whoosh(0.3, False), fr(200 + h - 4), 0.28, 0.3)

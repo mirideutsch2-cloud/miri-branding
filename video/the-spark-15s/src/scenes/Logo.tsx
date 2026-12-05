@@ -21,6 +21,10 @@ export const Logo: React.FC = () => {
       </div>
       <div style={{...fill, background: `rgba(7,22,34,${dim})`}} />
       {l < 22 && <Flame x={540} y={fy} f={l} s={1 + ip(l, 14, 22, 0, 1.5)} o={1 - ip(l, 16, 22)} />}
+      {/* satisfaction: closes the loop opened by the hook */}
+      <div style={{...abs, top: 470, width: 1080, display: 'flex', justifyContent: 'center', opacity: ip(l, 6, 14), transform: `translateY(${(1 - snap(l, 6)) * 30}px)`}}>
+        <T s={fit('בלי 47 הודעות בקבוצה.', 64, 880)} c={C.gold} style={{textShadow: '0 4px 24px rgba(7,22,34,.9)'}}>בלי 47 הודעות בקבוצה.</T>
+      </div>
       <div style={{...abs, top: 640, width: 1080, display: 'flex', justifyContent: 'center', opacity: ip(l, 16, 26)}}>
         <T s={58} w={600} c={C.cream} ls={30} ltr>THE</T>
       </div>

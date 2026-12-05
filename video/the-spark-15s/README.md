@@ -8,11 +8,11 @@ The timeline is written in design units; `S` in `src/theme.ts` stretches all hol
 One flame (THE SPARK) is the thread through the whole film:
 | time (30s cut) | scene | what happens |
 |---|---|---|
-| 0–3.6s | Hook | States the subject first: "מתכננים מסיבת חנוכה משפחתית?", then the planner's three questions pop in as chips (באיזה ערב? / מה מביאים? / מי מגיע?) over the site's family-window loop. A spark lights below. |
-| 3.6–6.7s | Answer | The spark opens into the planner's paper world: "תאריך. אוכל. אורחים. הכול במקום אחד." |
+| 0–3.7s | Hook | Haim's canon: a specific pain in text + picture inside 3 s. A family group chat floods with questions, the unread counter climbs to 47, then: "ועדיין אף אחד לא יודע מי מביא את הסופגניות?" The bubbles collapse into a spark. |
+| 3.7–6.7s | Answer | The spark opens into the planner's paper world: "מתכננים את המסיבה · תאריך. אוכל. אורחים. · הכול במקום אחד." |
 | 6.7–17.3s | Planner | One card (tab: מסיבת חנוכה משפחתית · חנוכה אצל משפחת כהן), rebuilt from the live UI, pushes RTL through choosing nights, the food list, WhatsApp invite + organizer board. |
 | 17.2–24.8s | Game | The card collapses into the spark. Bridge title gives the context: "וגם משחק חנוכה — מצאו את הנרות והדליקו את העיר". Three finds in a magnifier ("נמצא נר N מתוך 8"), five quick ones, then the lit city spreads out from the last candle. |
-| 24.5–27.3s | Logo | THE SPARK reveal, "בואו נדליק ביחד", domain. |
+| 24.5–27.3s | Logo | Satisfaction — closes the hook's loop: "בלי 47 הודעות בקבוצה." then THE SPARK reveal, "בואו נדליק ביחד", domain. |
 | 27–30s | Credit | The only part in MIRI's own brand: WEBSITE BY MIRI, services, mirideutsch.com, It's a Wrap sticker. |
 
 All copy is taken from the site (app.js / live UI). Numbers on the organizer board are demo UI values.

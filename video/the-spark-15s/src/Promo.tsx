@@ -12,7 +12,7 @@ import {Credit} from './scenes/Credit';
 export const Promo: React.FC = () => (
   <AbsoluteFill style={{background: C.night}}>
     <Sequence from={0} durationInFrames={140 * S}><Hook /></Sequence>
-    <Sequence from={108 * S} durationInFrames={120 * S}><Answer /></Sequence>
+    <Sequence from={112 * S} durationInFrames={116 * S}><Answer /></Sequence>
     <Sequence from={200 * S} durationInFrames={340 * S}><Planner /></Sequence>
     <Sequence from={515 * S} durationInFrames={230 * S}><Game /></Sequence>
     <Sequence from={735 * S} durationInFrames={90 * S}><Logo /></Sequence>

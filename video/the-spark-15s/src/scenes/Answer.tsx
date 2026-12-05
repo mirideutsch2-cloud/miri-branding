@@ -9,11 +9,11 @@ export const Answer: React.FC = () => {
   const f = useT();
   const R = ip(f, 0, 34, 0, 2300, EASE.inOut);
   const lines = [
-    {t: 'תאריך.', c: C.deep, d: 14},
-    {t: 'אוכל.', c: C.deep, d: 21},
-    {t: 'אורחים.', c: C.deep, d: 28},
+    {t: 'מתכננים', c: C.deep, d: 12},
+    {t: 'את המסיבה', c: C.deep, d: 18},
   ];
-  const AS = Math.min(...lines.map((l) => fit(l.t, 150, 900)));
+  const AS = Math.min(...lines.map((l) => fit(l.t, 160, 920)));
+  const CS = fit('תאריך. אוכל. אורחים.', 84, 900);
   const BS = fit('הכול במקום אחד.', 110, 900);
   const exit = ip(f, 80, 100, 0, 1, EASE.inOut);
   return (
@@ -29,6 +29,11 @@ export const Answer: React.FC = () => {
             </Rise>
           </div>
         ))}
+        <div style={{display: 'flex', justifyContent: 'center', marginTop: 24}}>
+          <Rise f={f} d={28} h={CS * 1.25}>
+            <T s={CS} w={700} c="#3f5566">תאריך. אוכל. אורחים.</T>
+          </Rise>
+        </div>
         <div style={{display: 'flex', justifyContent: 'center', marginTop: 30}}>
           <Rise f={f} d={40} h={BS * 1.2}>
             <T s={BS} c={C.flame}>הכול במקום אחד.</T>
