@@ -1,0 +1,4 @@
+node_modules/
+out/
+# Licensed fonts (Nostela, Sprinter, Pompei Narrow) — licensed to Miri, must not be in a public repo.
+public/fonts/
