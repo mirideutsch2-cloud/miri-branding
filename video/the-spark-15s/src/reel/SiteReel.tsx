@@ -136,7 +136,7 @@ export const SiteReel: React.FC = () => {
   const h1 = spring({frame: f - 2, fps: R, config: {damping: 14, stiffness: 160}});
   const h2 = spring({frame: f - 52, fps: R, config: {damping: 14, stiffness: 160}});
   const hOut = cl(t, hookEnd - 0.05, hookEnd + 0.2, 0, 1, EASE.in);
-  const H1 = fit('47 הודעות בקבוצה של המשפחה?', 92, 960), H2 = fit('אז בניתי לזה אתר.', 104, 960);
+  const H1 = Math.min(fit('47 הודעות בקבוצה', 112, 960), fit('של המשפחה?', 112, 960)), H2 = fit('אז בניתי לזה אתר.', 84, 960);
   return (
     <AbsoluteFill style={{background: C.night}}>
       {t < LOGO_AT + 0.5 && (
@@ -169,9 +169,10 @@ export const SiteReel: React.FC = () => {
             opacity: 0.35 + 0.65 * cl(cam.z, 1.05, 1.3, 0, 1, EASE.out)}} />
           {/* hook */}
           {t < hookEnd + 0.3 && (
-            <div style={{...abs, top: 150, width: 1080, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: 1 - hOut}}>
-              <div style={{opacity: h1, transform: `translateY(${(1 - h1) * 40}px) scale(${0.92 + 0.08 * h1})`}}>
-                <T s={H1} c={C.gold} style={{textShadow: '0 6px 30px rgba(7,22,34,.9)'}}>47 הודעות בקבוצה של המשפחה?</T>
+            <div style={{...abs, top: 70, width: 1080, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: 1 - hOut}}>
+              <div style={{opacity: h1, transform: `translateY(${(1 - h1) * 40}px) scale(${0.92 + 0.08 * h1})`, display: 'flex', flexDirection: 'column', alignItems: 'center'}}>
+                <T s={H1} c={C.gold} style={{textShadow: '0 6px 30px rgba(7,22,34,.9)'}}>47 הודעות בקבוצה</T>
+                <T s={H1} c={C.gold} style={{textShadow: '0 6px 30px rgba(7,22,34,.9)', marginTop: -4}}>של המשפחה?</T>
               </div>
               <div style={{marginTop: 10, overflow: 'hidden', height: H2 * 1.25}}>
                 <div style={{transform: `translateY(${(1 - h2) * 110}%)`}}>
