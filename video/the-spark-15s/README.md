@@ -36,3 +36,18 @@ Music: 120 BPM track generated for this project (Higgsfield / ElevenLabs Music).
 - `src/kit.tsx` — springs, masked text reveal, flame, finger, fit-to-width text
 - `src/theme.ts` — site tokens (app.css) + MIRI brand book tokens, font loading
 - `public/` — site artwork, candle sprites, video loops, MIRI logo/sticker, soundtrack
+
+## Feed reel — the live site on a phone (`SiteReel`)
+
+A screen recording of the real site (the-spark-inky.vercel.app), used like a user: the intro opens, the planner is filled in (party name, organizer, nights, time, menu, activities, invite), then the game (8 candles) and the city lighting up. The phone mockup has a moving camera (push-ins on each tap, tilt), a finger indicator, captions with site copy, then the same logo + MIRI credit ending.
+
+How the screen track is made (`scripts/capture_site.js` → `scripts/build_screen.py`):
+- Playwright drives the site at 430×932 @2x. The page's clock, timers, CSS animations and videos are slowed to 1/6 so 2× screenshots can be taken fast enough; the capture is then re-timed back to real speed (~60 fps, full sharpness).
+- `build_screen.py` cuts the session into sections, speeds them up ×1.45–1.7, writes `public/video/screen.mp4` and `src/reel/screen.json` (taps, scrolls, cuts, sections in reel seconds) that drive the camera, finger, captions and SFX.
+
+```bash
+NODE_PATH=$(npm root -g) node scripts/capture_site.js /tmp/cap      # ~5 min (slowed capture)
+python3 scripts/build_screen.py /tmp/cap
+python3 sfx/make_reel_audio.py <m2.mp3> /tmp/reel_raw.wav && ffmpeg -i /tmp/reel_raw.wav -af loudnorm=I=-14:TP=-1.5:LRA=9 public/audio/reel.wav
+npx remotion render src/index.ts SiteReel out/the-spark-site-reel.mp4 --codec=h264 --crf=16
+```
