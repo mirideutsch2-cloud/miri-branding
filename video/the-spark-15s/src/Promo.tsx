@@ -11,12 +11,12 @@ import {Credit} from './scenes/Credit';
 // 30s @ 60fps, 120 BPM. Timeline in design units × S. Scenes overlap so each one transforms into the next.
 export const Promo: React.FC = () => (
   <AbsoluteFill style={{background: C.night}}>
-    <Sequence from={0} durationInFrames={140 * S}><Hook /></Sequence>
-    <Sequence from={112 * S} durationInFrames={116 * S}><Answer /></Sequence>
-    <Sequence from={200 * S} durationInFrames={340 * S}><Planner /></Sequence>
-    <Sequence from={515 * S} durationInFrames={230 * S}><Game /></Sequence>
-    <Sequence from={735 * S} durationInFrames={90 * S}><Logo /></Sequence>
-    <Sequence from={810 * S} durationInFrames={90 * S}><Credit /></Sequence>
+    <Sequence from={0} durationInFrames={200 * S}><Hook /></Sequence>
+    <Sequence from={172 * S} durationInFrames={116 * S}><Answer /></Sequence>
+    <Sequence from={260 * S} durationInFrames={340 * S}><Planner /></Sequence>
+    <Sequence from={575 * S} durationInFrames={230 * S}><Game /></Sequence>
+    <Sequence from={795 * S} durationInFrames={90 * S}><Logo /></Sequence>
+    <Sequence from={870 * S} durationInFrames={90 * S}><Credit /></Sequence>
     <Audio src={staticFile('audio/soundtrack.wav')} />
   </AbsoluteFill>
 );
